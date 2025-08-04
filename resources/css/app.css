@@ -1,0 +1,39 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+[x-cloak] { display: none !important; }
+.dropdown-enter-active, .dropdown-leave-active {
+    transition: all 200ms ease;
+}
+.dropdown-enter, .dropdown-leave-to {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+.file-upload-input {
+    @apply block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100;
+}
+
+.badge-pending {
+    @apply bg-gray-100 text-gray-800;
+}
+.badge-processing {
+    @apply bg-yellow-100 text-yellow-800;
+}
+.badge-completed {
+    @apply bg-green-100 text-green-800;
+}
+.badge-picked_up {
+    @apply bg-blue-100 text-blue-800;
+}
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
