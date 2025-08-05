@@ -19,13 +19,23 @@
                         <div class="text-sm font-medium text-gray-500 truncate">Today's Orders</div>
                         <div class="flex items-baseline">
                             <div class="text-2xl font-semibold text-gray-900">{{ $todayOrders }}</div>
+                            @if($todayOrdersPercentageChange >= 0)
                             <span class="ml-2 text-sm text-green-600 flex items-center">
                                 <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd" />
                                 </svg>
                                 <span class="sr-only">Increased by</span>
-                                12%
+                                {{ abs($todayOrdersPercentageChange) }}%
                             </span>
+                            @else
+                            <span class="ml-2 text-sm text-red-600 flex items-center">
+                                <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M14.707 10.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V5a1 1 0 012 0v7.586l2.293-2.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                                <span class="sr-only">Decreased by</span>
+                                {{ abs($todayOrdersPercentageChange) }}%
+                            </span>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -45,13 +55,23 @@
                         <div class="text-sm font-medium text-gray-500 truncate">Today's Revenue</div>
                         <div class="flex items-baseline">
                             <div class="text-2xl font-semibold text-gray-900">${{ number_format($todayRevenue, 2) }}</div>
+                            @if($todayRevenuePercentageChange >= 0)
                             <span class="ml-2 text-sm text-green-600 flex items-center">
                                 <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd" />
                                 </svg>
                                 <span class="sr-only">Increased by</span>
-                                8.5%
+                                {{ abs($todayRevenuePercentageChange) }}%
                             </span>
+                            @else
+                            <span class="ml-2 text-sm text-red-600 flex items-center">
+                                <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M14.707 10.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V5a1 1 0 012 0v7.586l2.293-2.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                                <span class="sr-only">Decreased by</span>
+                                {{ abs($todayRevenuePercentageChange) }}%
+                            </span>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -71,13 +91,23 @@
                         <div class="text-sm font-medium text-gray-500 truncate">Processing</div>
                         <div class="flex items-baseline">
                             <div class="text-2xl font-semibold text-gray-900">{{ $processingOrders }}</div>
+                            @if($processingOrdersPercentageChange >= 0)
+                            <span class="ml-2 text-sm text-green-600 flex items-center">
+                                <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                                </svg>
+                                <span class="sr-only">Increased by</span>
+                                {{ abs($processingOrdersPercentageChange) }}%
+                            </span>
+                            @else
                             <span class="ml-2 text-sm text-red-600 flex items-center">
                                 <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M14.707 10.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V5a1 1 0 012 0v7.586l2.293-2.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                                 </svg>
-                                <span class="sr-only">Increased by</span>
-                                3.2%
+                                <span class="sr-only">Decreased by</span>
+                                {{ abs($processingOrdersPercentageChange) }}%
                             </span>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -97,13 +127,23 @@
                         <div class="text-sm font-medium text-gray-500 truncate">Completed</div>
                         <div class="flex items-baseline">
                             <div class="text-2xl font-semibold text-gray-900">{{ $completedOrders }}</div>
+                            @if($completedOrdersPercentageChange >= 0)
                             <span class="ml-2 text-sm text-green-600 flex items-center">
                                 <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd" />
                                 </svg>
                                 <span class="sr-only">Increased by</span>
-                                5.4%
+                                {{ abs($completedOrdersPercentageChange) }}%
                             </span>
+                            @else
+                            <span class="ml-2 text-sm text-red-600 flex items-center">
+                                <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M14.707 10.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V5a1 1 0 012 0v7.586l2.293-2.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                                <span class="sr-only">Decreased by</span>
+                                {{ abs($completedOrdersPercentageChange) }}%
+                            </span>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -111,28 +151,28 @@
         </div>
     </div>
 
-    <!-- Charts -->
-    {{-- <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <!-- Order Status Chart -->
-        <div class="bg-white overflow-hidden shadow rounded-lg">
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Orders Status Chart -->
+        <div class="bg-white shadow overflow-hidden sm:rounded-lg">
             <div class="px-5 py-4 border-b border-gray-200">
-                <h3 class="text-lg font-medium text-gray-900">Order Status Overview</h3>
+                <h3 class="text-lg font-medium text-gray-900">Orders Status</h3>
             </div>
-            <div class="px-5 py-3">
-                <canvas id="statusChart" height="250"></canvas>
+            <div class="p-4">
+                <canvas id="statusChart" height="40px"></canvas>
             </div>
         </div>
 
-        <!-- Revenue Trend Chart -->
-        <div class="bg-white overflow-hidden shadow rounded-lg">
+        <!-- Revenue Chart -->
+        <div class="bg-white shadow overflow-hidden sm:rounded-lg">
             <div class="px-5 py-4 border-b border-gray-200">
-                <h3 class="text-lg font-medium text-gray-900">Revenue Trend</h3>
+                <h3 class="text-lg font-medium text-gray-900">Weekly Revenue</h3>
             </div>
-            <div class="px-5 py-3">
-                <canvas id="revenueChart" height="250"></canvas>
+            <div class="p-4">
+                <canvas id="revenueChart" height="300"></canvas>
             </div>
         </div>
-    </div> --}}
+    </div>
 
     <!-- Recent Orders -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg">
@@ -170,13 +210,13 @@
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $order->created_at->format('M d, Y H:i') }}</td>
                         <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                             <div class="flex space-x-3">
-                                <a href="{{ route('orders.show', $order) }}" class="text-gray-400 hover:text-gray-500">
+                                <a href="{{ route('orders.show', $order) }}" class="text-gray-400 hover:text-gray-500" title="View">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                     </svg>
                                 </a>
-                                <a href="{{ route('orders.edit', $order) }}" class="text-gray-400 hover:text-gray-500">
+                                <a href="{{ route('orders.edit', $order) }}" class="text-gray-400 hover:text-gray-500" title="Edit">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                     </svg>
@@ -193,101 +233,105 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const statusCtx = document.getElementById('statusChart').getContext('2d');
-        const statusChart = new Chart(statusCtx, {
-            type: 'doughnut',
-            data: {
-                labels: ['Pending', 'Processing', 'Completed', 'Picked Up'],
-                datasets: [{
-                    data: [
-                        {{ $statusCounts['pending'] }},
-                        {{ $statusCounts['processing'] }},
-                        {{ $statusCounts['completed'] }},
-                        {{ $statusCounts['picked_up'] }}
-                    ],
-                    backgroundColor: [
-                        'rgba(156, 163, 175, 0.7)',
-                        'rgba(245, 158, 11, 0.7)',
-                        'rgba(16, 185, 129, 0.7)',
-                        'rgba(59, 130, 246, 0.7)'
-                    ],
-                    borderColor: [
-                        'rgba(156, 163, 175, 1)',
-                        'rgba(245, 158, 11, 1)',
-                        'rgba(16, 185, 129, 1)',
-                        'rgba(59, 130, 246, 1)'
-                    ],
-                    borderWidth: 1
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        position: 'right',
-                    },
-                    tooltip: {
-                        callbacks: {
-                            label: function(context) {
-                                let label = context.label || '';
-                                let value = context.raw || 0;
-                                let total = context.dataset.data.reduce((a, b) => a + b, 0);
-                                let percentage = Math.round((value / total) * 100);
-                                return `${label}: ${value} (${percentage}%)`;
-                            }
-                        }
-                    }
+document.addEventListener('DOMContentLoaded', function() {
+    // Status Chart
+    const statusCtx = document.getElementById('statusChart').getContext('2d');
+    const statusChart = new Chart(statusCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Pending', 'Processing', 'Completed', 'Picked Up'],
+            datasets: [{
+                data: [
+                    {{ $statusCounts['pending'] ?? 0 }},
+                    {{ $statusCounts['processing'] ?? 0 }},
+                    {{ $statusCounts['completed'] ?? 0 }},
+                    {{ $statusCounts['picked_up'] ?? 0 }}
+                ],
+                backgroundColor: [
+                    'rgba(156, 163, 175, 0.7)',
+                    'rgba(245, 158, 11, 0.7)',
+                    'rgba(16, 185, 129, 0.7)',
+                    'rgba(59, 130, 246, 0.7)'
+                ],
+                borderColor: [
+                    'rgba(156, 163, 175, 1)',
+                    'rgba(245, 158, 11, 1)',
+                    'rgba(16, 185, 129, 1)',
+                    'rgba(59, 130, 246, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
                 },
-                cutout: '70%'
-            }
-        });
-
-        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
-        const revenueChart = new Chart(revenueCtx, {
-            type: 'line',
-            data: {
-                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-                datasets: [{
-                    label: 'Revenue ($)',
-                    data: [450, 600, 750, 800, 950, 1100, 1250],
-                    fill: false,
-                    backgroundColor: 'rgba(79, 70, 229, 0.3)',
-                    borderColor: 'rgba(79, 70, 229, 1)',
-                    borderWidth: 2,
-                    tension: 0.3,
-                    pointBackgroundColor: 'rgba(79, 70, 229, 1)',
-                    pointRadius: 4,
-                    pointHoverRadius: 6
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        display: false
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        grid: {
-                            drawBorder: false
-                        },
-                        ticks: {
-                            callback: function(value) {
-                                return '$' + value;
-                            }
-                        }
-                    },
-                    x: {
-                        grid: {
-                            display: false
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            let label = context.label || '';
+                            let value = context.raw || 0;
+                            let total = context.dataset.data.reduce((a, b) => a + b, 0);
+                            let percentage = Math.round((value / total) * 100);
+                            return `${label}: ${value} (${percentage}%)`;
                         }
                     }
                 }
-            }
-        });
+            },
+            cutout: '70%'
+        }
     });
+
+    // Revenue Chart
+    const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+    const revenueChart = new Chart(revenueCtx, {
+        type: 'line',
+        data: {
+            labels: @json($revenueChartLabels),
+            datasets: [{
+                label: 'Revenue ($)',
+                data: @json($revenueChartData),
+                fill: false,
+                backgroundColor: 'rgba(79, 70, 229, 0.3)',
+                borderColor: 'rgba(79, 70, 229, 1)',
+                borderWidth: 2,
+                tension: 0.3,
+                pointBackgroundColor: 'rgba(79, 70, 229, 1)',
+                pointRadius: 4,
+                pointHoverRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        drawBorder: false
+                    },
+                    ticks: {
+                        callback: function(value) {
+                            return '$' + value;
+                        }
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+});
 </script>
 @endsection

@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Order\OrderController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\QR\QRLoginController;
+use App\Models\Order;
 use Illuminate\Support\Facades\Route;
 
 // Authentication Routes
@@ -15,7 +16,9 @@ Route::middleware('guest')->group(function () {
     Route::get('/qr-login/{token}', [QRLoginController::class, 'verifyToken'])->name('qr.login.verify');
 });
 
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
 
 Route::middleware('auth')->group(function () {
     // Dashboard
@@ -23,33 +26,52 @@ Route::middleware('auth')->group(function () {
         return redirect()->route('dashboard');
     });
     Route::get('/dashboard', function () {
-        $todayOrders = \App\Models\Order::whereDate('created_at', today())->count();
-        $todayRevenue = \App\Models\Order::whereDate('created_at', today())->sum('total_price');
-        $processingOrders = \App\Models\Order::where('status', 'processing')->count();
-        $completedOrders = \App\Models\Order::where('status', 'completed')->count();
-        $pendingOrdersCount = \App\Models\Order::where('status', 'pending')->count();
+        $todayOrders = Order::whereDate('created_at', today())->count();
+        $todayRevenue = Order::whereDate('created_at', today())->sum('total_price');
+
+        $yesterdayOrders = Order::whereDate('created_at', today()->subDay())->count();
+        $yesterdayRevenue = Order::whereDate('created_at', today()->subDay())->sum('total_price');
+
+        $todayOrdersPercentageChange = $yesterdayOrders > 0 ? (($todayOrders - $yesterdayOrders) / $yesterdayOrders) * 100 : 0;
+
+        $todayRevenuePercentageChange = $yesterdayRevenue > 0 ? (($todayRevenue - $yesterdayRevenue) / $yesterdayRevenue) * 100 : 0;
+
+        $processingOrders = Order::where('status', 'processing')->count();
+        $completedOrders = Order::where('status', 'completed')->count();
+        $pendingOrdersCount = Order::where('status', 'pending')->count();
+        $pickedUpOrders = Order::where('status', 'picked_up')->count();
+
+        $processingOrdersYesterday = Order::where('status', 'processing')
+            ->whereDate('created_at', today()->subDay())
+            ->count();
+        $completedOrdersYesterday = Order::where('status', 'completed')
+            ->whereDate('created_at', today()->subDay())
+            ->count();
+
+        $processingOrdersPercentageChange = $processingOrdersYesterday > 0 ? (($processingOrders - $processingOrdersYesterday) / $processingOrdersYesterday) * 100 : 0;
+
+        $completedOrdersPercentageChange = $completedOrdersYesterday > 0 ? (($completedOrders - $completedOrdersYesterday) / $completedOrdersYesterday) * 100 : 0;
 
         $statusCounts = [
-            'pending' => \App\Models\Order::where('status', 'pending')->count(),
+            'pending' => $pendingOrdersCount,
             'processing' => $processingOrders,
             'completed' => $completedOrders,
-            'picked_up' => \App\Models\Order::where('status', 'picked_up')->count(),
+            'picked_up' => $pickedUpOrders,
         ];
 
-        $recentOrders = \App\Models\Order::with(['user', 'items.product'])
-            ->latest()
-            ->take(5)
-            ->get();
+        $revenueChartLabels = [];
+        $revenueChartData = [];
 
-        return view('dashboard', compact(
-            'todayOrders',
-            'todayRevenue',
-            'processingOrders',
-            'completedOrders',
-            'recentOrders',
-            'statusCounts',
-            'pendingOrdersCount'
-        ));
+        foreach (range(6, 0) as $i) {
+            $date = now()->subDays($i);
+            $revenueChartLabels[] = $date->format('D'); // e.g., Mon, Tue
+            $revenueChartData[] = Order::whereDate('created_at', $date)->sum('total_price');
+        }
+
+        // Recent orders
+        $recentOrders = Order::latest()->take(5)->get();
+
+        return view('dashboard', compact('todayOrders', 'todayRevenue', 'todayOrdersPercentageChange', 'todayRevenuePercentageChange', 'processingOrders', 'completedOrders', 'processingOrdersPercentageChange', 'completedOrdersPercentageChange', 'recentOrders', 'statusCounts', 'pendingOrdersCount', 'revenueChartLabels', 'revenueChartData'));
     })->name('dashboard');
 
     // QR Token Generation (for operators)
@@ -62,11 +84,12 @@ Route::middleware('auth')->group(function () {
 
     // Orders
     Route::resource('orders', OrderController::class)->except(['edit', 'update']);
-    Route::post('/orders/{order}/status', [OrderController::class, 'updateStatus'])
-        ->name('orders.status.update');
+    Route::post('/orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.status.update');
 
     // Reports
     Route::get('/reports', function () {
         return view('reports.index');
-    })->middleware('role:admin')->name('reports.index');
+    })
+        ->middleware('role:admin')
+        ->name('reports.index');
 });
